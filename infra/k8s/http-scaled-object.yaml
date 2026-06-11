@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eager-kare-1c4072fb3f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-2-backstractelb-08ca5c-coll-8c656bdaa9b64db5bebfe86b06f7a57e/ # e.g. /infallible-naveen-... eager-kare-1c4072fb3f/
+  scaleTargetRef:
+    name: eager-kare-1c4072fb3f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eager-kare-1c4072fb3f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

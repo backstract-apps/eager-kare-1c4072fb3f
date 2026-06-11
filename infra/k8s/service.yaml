@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eager-kare-1c4072fb3f-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: eager-kare-1c4072fb3f
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
